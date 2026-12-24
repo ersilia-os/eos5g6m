@@ -1,0 +1,42 @@
+{
+  "eos_id": "eos5g6m",
+  "slug": "glacier-embeddings",
+  "task": "Representation",
+  "subtask": "Featurization",
+  "status": "extracted",
+  "caveat": "The model learned to copy the embeddings of another model, MiniMol, for these molecules. Each SMILES in the file is followed by a space and Enamine's number, as published.",
+  "licence_note": "The dataset page says MIT, but the molecules come from Enamine REAL, which has its own terms. NOASSERTION is kept from the October record.",
+  "label_origin": "none",
+  "negatives": "none",
+  "training_subset": "full",
+  "data_match": "exact",
+  "libraries": [
+    {
+      "name": "enamine-real-100k-glacier",
+      "status": "stored",
+      "dataset_role": "supervised-pretraining",
+      "dataset": "100,000 molecules drawn at random from Enamine REAL 2024.07, published by the GLACIER authors",
+      "file": "data/pretraining_smiles.csv",
+      "n_rows": 100000,
+      "label_type": "none",
+      "label_origin": "predicted",
+      "n_excluded": 0,
+      "n_dropped": 0,
+      "n_unparseable_smiles": 0,
+      "source": "https://huggingface.co/datasets/glacier-hf/glacier_pretrain_EnamineREAL_100k/blob/72183333b647b956d84339835e9aae4eb0b5bd7a/enamine_100k.tab",
+      "source_key": "column Drug",
+      "dataset_url": "https://huggingface.co/datasets/glacier-hf/glacier_pretrain_EnamineREAL_100k",
+      "data_license": "NOASSERTION",
+      "data_license_basis": "unrecorded",
+      "reason": "Molecules used to train the student network. The MiniMol embeddings it copies are in the same dataset (teachers/MiniMol) and are not stored.",
+      "evidence": "Paper (arXiv 2606.11382): 100,000 molecules from Enamine REAL 2024.07; GLACIER-100k-MiniMol is the only released model",
+      "confidence": "medium",
+      "note": "The data MiniMol itself was trained on is not recorded."
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README and tables)",
+    "collected": "October 2026",
+    "converted": "2026-12-24"
+  }
+}
